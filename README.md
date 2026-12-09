@@ -1,12 +1,5 @@
 # Fernando Serna
 ## Electrical Engineer · Data Engineering on AWS · Energy Data
-
-"The only way to do great work is to love what you do." – *F. Faggin*
-
-"Talk is cheap. Show me the code." – *L. Torvalds*
-
----
-
 ## Engineering Profile
 Licensed Electrical Engineer from Universidad Tecnológica de Pereira (Colombia). I combine power systems engineering with data engineering: I build data pipelines on AWS, model data with SQL and dbt, and analyze the electricity sector.
 
@@ -47,5 +40,8 @@ Serverless lakehouse with public data from XM, the operator of the Colombian who
 - **Tools:** Git, Docker, pytest, Jupyter
 
 ---
+"The only way to do great work is to love what you do." – *F. Faggin*
+
+"Talk is cheap. Show me the code." – *L. Torvalds*
 
 *Open to roles in data engineering, energy data analysis and electrical engineering.*
