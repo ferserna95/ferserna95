@@ -1,5 +1,5 @@
 # Fernando Serna
-## Electrical Engineer | Data Scientist | Cloud Data Architect
+## Electrical Engineer · Data Engineering on AWS · Energy Data
 
 "The only way to do great work is to love what you do." – *F. Faggin*
 
