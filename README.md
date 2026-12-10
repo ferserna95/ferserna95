@@ -5,8 +5,8 @@
 **I build cloud data platforms for the energy sector.** Licensed Electrical Engineer (Universidad Tecnológica de Pereira, Colombia): I combine data engineering on AWS with a working knowledge of how power systems and electricity markets actually behave.
 
 - 🏗️ **What I do:** serverless lakehouses on AWS (S3, Glue/PySpark, Apache Iceberg, Athena), data modeling and testing with SQL and dbt, orchestration with Step Functions
-- ☁️ **How I ship it:** infrastructure as code with Terraform and AWS CDK, CI/CD with GitHub Actions + OIDC, Docker
-- 🤖 **Also in my toolkit:** machine learning with scikit-learn (imbalanced classification, clustering) and time series forecasting (ARIMA/SARIMA)
+- ☁️ **How I ship it:** infrastructure as code with Terraform, CI/CD with GitHub Actions + OIDC, Docker
+- 🤖 **Also in my toolkit:** machine learning with scikit-learn and time series forecasting (ARIMA/SARIMA)
 - 🔌 **My edge:** power systems background: load flow, fault and stability studies, power quality, DIgSILENT PowerFactory, MATLAB/Simulink
 
 ---
@@ -16,7 +16,6 @@
 **Cloud & IaC**
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazonwebservices&logoColor=white)
 ![Terraform](https://img.shields.io/badge/Terraform-844FBA?style=flat&logo=terraform&logoColor=white)
-![AWS CDK](https://img.shields.io/badge/AWS_CDK-FF9900?style=flat&logo=amazonwebservices&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
 
@@ -62,11 +61,8 @@ Serverless lakehouse with public data from XM, the operator of the Colombian who
 
 | Focus | Project | What it does | Stack |
 |---|---|---|---|
-| 🤖 ML on AWS | [Fraud Detection on AWS](https://github.com/ferserna95/portafolio-fraude-aws-) | Random Forest on highly imbalanced data (0.17% fraud) with SMOTE: 82% recall, 88% precision; serverless inference handler for AWS Lambda | scikit-learn, imbalanced-learn, AWS Lambda |
-| ⚙️ Automation | [GovTech Document Engine](https://github.com/ferserna95/govtech-document-engine) | Bulk legal-document generation from data and templates, replacing a manual process | Python, LaTeX, Docker, AWS CDK |
 | 📈 Analytics | [Ridgeline Infrastructure Analytics](https://github.com/ferserna95/ridgeline-infrastructure-analytics) | Cost and schedule analytics for 38 construction projects (synthetic case study): 6-table data model, earned-value KPIs, early alerts | Python, pandas, Jupyter |
 | 🔌 Power systems | [Power System Stability](https://github.com/ferserna95/power-system-stability) | Three-phase fault, transient and small-signal stability of a 9-bus network, harmonics: 7 documented studies | Python, NumPy, SciPy |
-| 🤖 ML | [Customer Personality Analysis](https://github.com/ferserna95/analysis-of-different-databases-) | Customer segmentation with clustering and an exploratory classification model | Python, scikit-learn |
 
 ---
 
