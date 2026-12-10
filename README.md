@@ -73,5 +73,3 @@ Serverless lakehouse with public data from XM, the operator of the Colombian who
 <!-- Add your links here:
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/YOUR-PROFILE)
 -->
-
-> *"Talk is cheap. Show me the code."* – Linus Torvalds
