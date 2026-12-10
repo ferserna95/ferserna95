@@ -2,6 +2,10 @@
 
 ### Data Engineer (AWS) · Electrical Engineer
 
+📍 Bogotá, Colombia
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ferserna95-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ferserna95/)
+
 **I build cloud data platforms for the energy sector.** Licensed Electrical Engineer (Universidad Tecnológica de Pereira, Colombia): I combine data engineering on AWS with a working knowledge of how power systems and electricity markets actually behave.
 
 - 🏗️ **What I do:** serverless lakehouses on AWS (S3, Glue/PySpark, Apache Iceberg, Athena), data modeling and testing with SQL and dbt, orchestration with Step Functions
@@ -70,6 +74,4 @@ Serverless lakehouse with public data from XM, the operator of the Colombian who
 
 **Data Engineering** roles on AWS, ideally in **energy, utilities or electricity markets**, where knowing how the grid works makes the data better.
 
-<!-- Add your links here:
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/YOUR-PROFILE)
--->
+📫 Let's talk: [LinkedIn](https://www.linkedin.com/in/ferserna95/)
