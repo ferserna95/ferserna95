@@ -62,7 +62,7 @@ Serverless lakehouse with public data from XM, the operator of the Colombian who
 | Focus | Project | What it does | Stack |
 |---|---|---|---|
 | 📈 Analytics | [Ridgeline Infrastructure Analytics](https://github.com/ferserna95/ridgeline-infrastructure-analytics) | Cost and schedule analytics for 38 construction projects (synthetic case study): 6-table data model, earned-value KPIs, early alerts | Python, pandas, Jupyter |
-| 🔌 Power systems | [Power System Stability](https://github.com/ferserna95/power-system-stability) | Three-phase fault, transient and small-signal stability of a 9-bus network, harmonics: 7 documented studies | Python, NumPy, SciPy |
+| 🔌 Power systems | [Power System Stability](https://github.com/ferserna95/power-system-stability) | Transient stability library for the WSCC 9-bus grid: power flow, Kron reduction, critical clearing time for 12 contingencies and its sensitivity to grid inertia; validated against published results | Python, NumPy, SciPy, pytest |
 
 ---
 
