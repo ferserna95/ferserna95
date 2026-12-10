@@ -41,20 +41,18 @@
 
 ---
 
-## ⚡ Featured project: [XM Lakehouse](https://github.com/ferserna95/xm-lakehouse)
+## ⚡ Featured project
 
-**Serverless lakehouse on AWS for the Colombian wholesale electricity market (XM).** Runs daily, with history since January 2024.
+### [XM Lakehouse: Colombian electricity market on AWS](https://github.com/ferserna95/xm-lakehouse)
 
-```
-XM API ──▶ S3 Bronze ──▶ Glue/PySpark ──▶ Silver (Iceberg) ──▶ Gold (Glue + dbt) ──▶ Athena ──▶ Dashboard
-                    └──────────── Step Functions + EventBridge · Terraform · GitHub Actions (OIDC) ────────────┘
-```
+Serverless lakehouse with public data from XM, the operator of the Colombian wholesale electricity market. It runs **daily in AWS** with history since January 2024.
 
-- **Medallion architecture** (Bronze → Silver → Gold) with Apache Iceberg tables queried through Athena
-- **Infrastructure as code** in Terraform, deployed from GitHub Actions with OIDC (no stored keys); email alerts on failure
-- **Gold layer in dbt:** 10 models and 19 data tests, including one that checks dbt and Glue produce the same numbers
-- **Validated against official XM figures:** 622.0 vs. 622.31 COP/kWh (March 2024)
-- **Findings:** in 2025, 47% more hydro inflows came with a 64% lower spot price; hydro share tracks price best (r = −0.81); solar grew from 3.3% to 8.2% of generation
+- **Medallion architecture** (Bronze → Silver → Gold) on S3 with **AWS Glue (PySpark)** and **Apache Iceberg**, queried with **Athena (SQL)**.
+- **Orchestration** with Step Functions and EventBridge, with email alerts on failure.
+- **Infrastructure as code** in **Terraform**, deployed from **GitHub Actions** with OIDC (no stored keys).
+- **Gold layer also in dbt:** 10 models and 19 data tests, including a test that checks dbt and Glue produce the same numbers.
+- **Validated against official XM figures** (622.0 vs. 622.31 COP/kWh for March 2024).
+- **Findings:** in 2025, 47% more hydro inflows came with a 64% lower spot price; hydro share of generation tracks price best (r = −0.81); solar grew from 3.3% to 8.2% of generation.
 
 📊 [Live dashboard](https://ferserna95.github.io/xm-lakehouse/) · 🔗 [dbt docs & lineage](https://ferserna95.github.io/xm-lakehouse/dbt/)
 
