@@ -1,17 +1,19 @@
-# Hi, I'm Fernando Serna ⚡
+# Hi, I'm Fernando Serna
 
 ### Data Engineer (AWS) · Electrical Engineer
 
 📍 Bogotá, Colombia
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ferserna95-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ferserna95/)
+[![DEV](https://img.shields.io/badge/DEV-ferserna95-0A0A0A?style=flat&logo=devdotto&logoColor=white)](https://dev.to/ferserna95)
+[![Zenodo](https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.25108714-1682D4?style=flat&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25108714)
 
-**I build cloud data platforms for the energy sector.** Licensed Electrical Engineer (Universidad Tecnológica de Pereira, Colombia): I combine data engineering on AWS with a working knowledge of how power systems and electricity markets actually behave.
+**I build data platforms for the energy sector, batch and streaming, on AWS.** Licensed Electrical Engineer (Universidad Tecnológica de Pereira, Colombia): I know how power systems and electricity markets behave, so I can check the data against the physics and the regulation, not just against the schema.
 
-- 🏗️ **What I do:** serverless lakehouses on AWS (S3, Glue/PySpark, Apache Iceberg, Athena), real-time pipelines with Kafka and Spark Structured Streaming, data modeling and testing with SQL and dbt, orchestration with Step Functions
-- ☁️ **How I ship it:** infrastructure as code with Terraform, CI/CD with GitHub Actions + OIDC, Docker
-- 🤖 **Also in my toolkit:** machine learning with scikit-learn and time series forecasting (ARIMA/SARIMA)
-- 🔌 **My edge:** power systems background: load flow, fault and stability studies, power quality, DIgSILENT PowerFactory, MATLAB/Simulink
+- 🏗️ **Batch:** serverless lakehouses on AWS (S3, Glue/PySpark, Apache Iceberg, Athena), modeled and tested with SQL and dbt, orchestrated with Step Functions
+- 🔄 **Streaming:** Kafka and Spark Structured Streaming with event-time windows, data contracts, delivery guarantees and detection quality measured against labels
+- ☁️ **Shipping:** Terraform, GitHub Actions with OIDC (no stored keys), Docker, automated tests on every change
+- 🔌 **Power systems:** load flow, fault and stability studies, grid inertia, power quality, DIgSILENT PowerFactory, MATLAB/Simulink
 
 ---
 
@@ -28,8 +30,9 @@
 ![Apache Spark](https://img.shields.io/badge/PySpark-E25A1C?style=flat&logo=apachespark&logoColor=white)
 ![Apache Iceberg](https://img.shields.io/badge/Apache_Iceberg-4E8EE9?style=flat&logo=apache&logoColor=white)
 ![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat&logo=dbt&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=postgresql&logoColor=white)
 ![Athena](https://img.shields.io/badge/Amazon_Athena-8C4FFF?style=flat&logo=amazonwebservices&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat&logo=grafana&logoColor=white)
 
 **Python, Analytics & ML**
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
@@ -37,7 +40,7 @@
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
 ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
 
 **Electrical Engineering**
 ![DIgSILENT PowerFactory](https://img.shields.io/badge/DIgSILENT_PowerFactory-005A9C?style=flat)
@@ -45,7 +48,7 @@
 
 ---
 
-## ⚡ Featured projects
+## Featured projects
 
 ### [Grid Telemetry Streaming: real-time events on Colombia's power grid](https://github.com/ferserna95/grid-telemetry-streaming)
 
@@ -71,6 +74,14 @@ Serverless lakehouse with public data from XM, the operator of the Colombian who
 
 📊 [Live dashboard](https://ferserna95.github.io/xm-lakehouse/) · 🔗 [dbt docs & lineage](https://ferserna95.github.io/xm-lakehouse/dbt/)
 
+### [Power System Stability: Colombia's grid inertia and transient stability](https://github.com/ferserna95/power-system-stability)
+
+Transient stability library built from first principles (power flow, Kron reduction, swing equation, critical clearing time) and validated against the WSCC 9-bus benchmark, applied to Colombia's real grid with 25,560 hours of XM data.
+
+- **Finding:** as solar generation doubled at midday, Colombia's synchronous inertia fell 10.5%, and the weakest hour of the day moved from 03:00 to 09:00.
+- **Published:** preprint *Losing Spin* with DOI ([10.5281/zenodo.25108714](https://doi.org/10.5281/zenodo.25108714)) and a [DEV post](https://dev.to/ferserna95/colombias-grid-lost-10-of-its-midday-inertia-as-solar-doubled-i-measured-it-with-python-1bd1) for a general audience.
+- **Tested** against the published values of the benchmark and against exact theory (CCT ∝ √H).
+
 ---
 
 ## 🗂️ More projects
@@ -78,7 +89,6 @@ Serverless lakehouse with public data from XM, the operator of the Colombian who
 | Focus | Project | What it does | Stack |
 |---|---|---|---|
 | 📈 Analytics | [Ridgeline Infrastructure Analytics](https://github.com/ferserna95/ridgeline-infrastructure-analytics) | Cost and schedule analytics for 38 construction projects (synthetic case study): 6-table data model, earned-value KPIs, early alerts | Python, pandas, Jupyter |
-| 🔌 Power systems | [Power System Stability](https://github.com/ferserna95/power-system-stability) | Transient stability library validated on the WSCC 9-bus grid (critical clearing time for 12 contingencies), plus Colombia's real grid inertia hour by hour from 25,560 hours of XM data: as solar doubled at midday, inertia fell 10.5% and the weakest hour moved from 03:00 to 09:00 | Python, NumPy, SciPy, pandas, pytest |
 
 ---
 
