@@ -8,7 +8,7 @@
 
 **I build cloud data platforms for the energy sector.** Licensed Electrical Engineer (Universidad Tecnológica de Pereira, Colombia): I combine data engineering on AWS with a working knowledge of how power systems and electricity markets actually behave.
 
-- 🏗️ **What I do:** serverless lakehouses on AWS (S3, Glue/PySpark, Apache Iceberg, Athena), data modeling and testing with SQL and dbt, orchestration with Step Functions
+- 🏗️ **What I do:** serverless lakehouses on AWS (S3, Glue/PySpark, Apache Iceberg, Athena), real-time pipelines with Kafka and Spark Structured Streaming, data modeling and testing with SQL and dbt, orchestration with Step Functions
 - ☁️ **How I ship it:** infrastructure as code with Terraform, CI/CD with GitHub Actions + OIDC, Docker
 - 🤖 **Also in my toolkit:** machine learning with scikit-learn and time series forecasting (ARIMA/SARIMA)
 - 🔌 **My edge:** power systems background: load flow, fault and stability studies, power quality, DIgSILENT PowerFactory, MATLAB/Simulink
@@ -24,6 +24,7 @@
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
 
 **Data Engineering**
+![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat&logo=apachekafka&logoColor=white)
 ![Apache Spark](https://img.shields.io/badge/PySpark-E25A1C?style=flat&logo=apachespark&logoColor=white)
 ![Apache Iceberg](https://img.shields.io/badge/Apache_Iceberg-4E8EE9?style=flat&logo=apache&logoColor=white)
 ![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat&logo=dbt&logoColor=white)
@@ -44,11 +45,22 @@
 
 ---
 
-## ⚡ Featured project
+## ⚡ Featured projects
+
+### [Grid Telemetry Streaming: real-time events on Colombia's power grid](https://github.com/ferserna95/grid-telemetry-streaming)
+
+Streaming pipeline that detects grid events as they happen: a physics-based simulator of 10 substations (demand and inertia from XM data, limits from CREG regulation) publishes one reading per second to **Kafka**, and **Spark Structured Streaming** turns it into alerts and **Apache Iceberg** tables.
+
+- **Detection measured against labels:** 221/221 injected events caught with **no false alarm** over 24 simulated hours; 77% on a scenario built to break the rules, still with no false alarm.
+- **Delivery guarantees tested against a real broker:** idempotent producer, data contracts, dead-letter topic, and a consumer killed mid-batch that still ends with exactly the published readings.
+- **On AWS with Terraform:** the pipeline writes Iceberg tables to **S3 + Glue**, **Athena** checks every count, and everything is destroyed in the same run (GitHub Actions + OIDC, manual approval).
+- **Runs every week in public:** a GitHub Actions workflow runs the whole pipeline and fails if one event is missed or one alert is false. Live view in **Grafana** (Postgres serving layer) when run locally.
+
+📊 [Live dashboard](https://ferserna95.github.io/grid-telemetry-streaming/)
 
 ### [XM Lakehouse: Colombian electricity market on AWS](https://github.com/ferserna95/xm-lakehouse)
 
-Serverless lakehouse with public data from XM, the operator of the Colombian wholesale electricity market. It runs **daily in AWS** with history since January 2024.
+Serverless lakehouse with public data from XM, the operator of the Colombian wholesale electricity market. It ran **daily in AWS** with history since January 2024 (paused since December 2026 to stay within the AWS free plan).
 
 - **Medallion architecture** (Bronze → Silver → Gold) on S3 with **AWS Glue (PySpark)** and **Apache Iceberg**, queried with **Athena (SQL)**.
 - **Orchestration** with Step Functions and EventBridge, with email alerts on failure.
