@@ -1,6 +1,6 @@
 # Hi, I'm Fernando Serna
 
-### Data Engineer (AWS) · Electrical Engineer
+### Data Engineer (AWS · Databricks) · Electrical Engineer
 
 📍 Bogotá, Colombia
 
@@ -8,9 +8,11 @@
 [![DEV](https://img.shields.io/badge/DEV-ferserna95-0A0A0A?style=flat&logo=devdotto&logoColor=white)](https://dev.to/ferserna95)
 [![Zenodo](https://img.shields.io/badge/Preprint-10.5281%2Fzenodo.25108714-1682D4?style=flat&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.25108714)
 
-**I build data platforms for the energy sector, batch and streaming, on AWS.** Licensed Electrical Engineer (Universidad Tecnológica de Pereira, Colombia): I know how power systems and electricity markets behave, so I can check the data against the physics and the regulation, not just against the schema.
+**I build data platforms for the energy sector, batch, streaming and ML, on AWS and Databricks.** Licensed Electrical Engineer (Universidad Tecnológica de Pereira, Colombia): I know how power systems and electricity markets behave, so I can check the data against the physics and the regulation, not just against the schema.
 
 - 🏗️ **Batch:** serverless lakehouses on AWS (S3, Glue/PySpark, Apache Iceberg, Athena), modeled and tested with SQL and dbt, orchestrated with Step Functions
+- 🧱 **Lakehouse on Databricks:** Lakeflow (Auto Loader, AUTO CDC, expectations), Unity Catalog, Asset Bundles, dbt Gold layer, AI/BI dashboards and Genie
+- 🤖 **ML in production:** forecasts tracked in MLflow and registered in Unity Catalog, promoted only when they beat baselines, monitored for drift and explained with SHAP
 - 🔄 **Streaming:** Kafka and Spark Structured Streaming with event-time windows, data contracts, delivery guarantees and detection quality measured against labels
 - ☁️ **Shipping:** Terraform, GitHub Actions with OIDC (no stored keys), Docker, automated tests on every change
 - 🔌 **Power systems:** load flow, fault and stability studies, grid inertia, power quality, DIgSILENT PowerFactory, MATLAB/Simulink
@@ -29,6 +31,7 @@
 ![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=flat&logo=apachekafka&logoColor=white)
 ![Apache Spark](https://img.shields.io/badge/PySpark-E25A1C?style=flat&logo=apachespark&logoColor=white)
 ![Apache Iceberg](https://img.shields.io/badge/Apache_Iceberg-4E8EE9?style=flat&logo=apache&logoColor=white)
+![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=flat&logo=databricks&logoColor=white)
 ![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat&logo=dbt&logoColor=white)
 ![Athena](https://img.shields.io/badge/Amazon_Athena-8C4FFF?style=flat&logo=amazonwebservices&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
@@ -40,6 +43,7 @@
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
 ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikitlearn&logoColor=white)
+![MLflow](https://img.shields.io/badge/MLflow-0194E2?style=flat&logo=mlflow&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
 
 **Electrical Engineering**
@@ -49,6 +53,18 @@
 ---
 
 ## Featured projects
+
+### [Colombia Hydro Risk: daily hydrological risk of Colombia's power system](https://github.com/ferserna95/colombia-hydro-risk)
+
+About two thirds of Colombia's electricity is hydro, so when reservoirs run low during El Niño, prices spike and rationing becomes possible. This lakehouse measures that risk every day from public data (XM, SIMEM, NOAA): about **3.6 million records since 2000**.
+
+- **AWS ingestion** (Terraform, about $0.02/month): EventBridge Scheduler runs a **Lambda** every morning that archives raw data in **S3** and queries it in **Athena**; CloudWatch alarm, least-privilege IAM, OIDC deploys.
+- **Databricks lakehouse:** **Lakeflow** (Auto Loader, AUTO CDC, expectations) for Bronze and Silver, **dbt** Gold with 47 tests (including an XM vs. SIMEM reconciliation), **Unity Catalog**, deployed with **Asset Bundles**.
+- **Storage forecast 1–8 weeks ahead:** quantile gradient boosting with conformal bands, backtested 2010–2025, beats both baselines at every horizon (4.3 vs. 4.9 and 9.4 points at 56 days). Tracked in **MLflow**, promoted only when it wins, **monitored** live vs. backtest with input drift checks, and **explained with SHAP**.
+- **Used by people:** AI/BI dashboard with the daily risk level and a **Genie** space for questions in plain language.
+- **Engineering:** data contracts, 70 pytest tests, CI on every push, continuous deployment from `main`, and 17 [architecture decision records](https://github.com/ferserna95/colombia-hydro-risk/tree/main/docs/adr).
+
+**Finding:** on 18 April 2024 national storage fell to **28.6%**, the lowest since at least 2000; in December 2026 the Oceanic Niño Index reached **+2.73**, the highest since 1950.
 
 ### [Grid Telemetry Streaming: real-time events on Colombia's power grid](https://github.com/ferserna95/grid-telemetry-streaming)
 
@@ -94,6 +110,6 @@ Transient stability library built from first principles (power flow, Kron reduct
 
 ## 🎯 What I'm looking for
 
-**Data Engineering** roles on AWS, ideally in **energy, utilities or electricity markets**, where knowing how the grid works makes the data better.
+**Data Engineering** roles on AWS or Databricks, ideally in **energy, utilities or electricity markets**, where knowing how the grid works makes the data better.
 
 📫 Let's talk: [LinkedIn](https://www.linkedin.com/in/ferserna95/)
