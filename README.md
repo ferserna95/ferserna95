@@ -61,11 +61,13 @@ About two thirds of Colombia's electricity is hydro, so when reservoirs run low 
 - **AWS ingestion** (Terraform, about $0.02/month): EventBridge Scheduler runs a **Lambda** every morning that archives raw data in **S3** and queries it in **Athena**; CloudWatch alarm, least-privilege IAM, OIDC deploys.
 - **Databricks lakehouse:** **Lakeflow** (Auto Loader, AUTO CDC, expectations) for Bronze and Silver, **dbt** Gold with 45 tests (including an XM vs. SIMEM reconciliation), **Unity Catalog**, deployed with **Asset Bundles**.
 - **Storage forecast 1–8 weeks ahead:** quantile gradient boosting with conformal bands, backtested 2010–2025, beats both baselines at every horizon (4.3 vs. 4.9 and 9.4 points at 56 days). Tracked in **MLflow**, promoted only when it wins, **monitored** live vs. backtest with input drift checks, and **explained with SHAP**.
-- **Used by people:** AI/BI dashboard with the daily risk level and a **Genie** space for questions in plain language.
+- **Used by people:** [public dashboard](https://ferserna95.github.io/colombia-hydro-risk/) rebuilt every morning, with an interactive reservoir map; AI/BI dashboard with the daily risk level and a **Genie** space for questions in plain language.
 - **Data quality you can see:** every expectation result and each source's freshness kept in Gold, on a dashboard page, with a daily **SQL alert** when a source is late or a check fails.
-- **Engineering:** data contracts, 78 pytest tests, CI on every push, continuous deployment from `main`, and 18 [architecture decision records](https://github.com/ferserna95/colombia-hydro-risk/tree/main/docs/adr).
+- **Engineering:** data contracts, 89 pytest tests, CI on every push, continuous deployment from `main`, and 19 [architecture decision records](https://github.com/ferserna95/colombia-hydro-risk/tree/main/docs/adr).
 
 **Finding:** on 18 April 2024 national storage fell to **28.6%**, the lowest since at least 2000; in December 2026 the Oceanic Niño Index reached **+2.73**, the highest since 1950.
+
+📊 [Live dashboard](https://ferserna95.github.io/colombia-hydro-risk/)
 
 ### [Grid Telemetry Streaming: real-time events on Colombia's power grid](https://github.com/ferserna95/grid-telemetry-streaming)
 
